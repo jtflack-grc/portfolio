@@ -215,7 +215,7 @@
         .background-grid div:last-child { border-bottom: 0; }
       }
 
-      /* Compact, deliberately engaged project previews. LCL remains the flagship. */
+      /* Compact, one-shot viewport previews. LCL remains the flagship. */
       .project-micro {
         --micro-bg: #09130e;
         --micro-ink: #c6d9cc;
@@ -297,31 +297,22 @@
         to { opacity: 1; }
       }
       @media (prefers-reduced-motion: no-preference) {
-        .project-micro:focus-visible .micro-bars rect {
+        .project-micro.is-animated .micro-bars rect {
           animation: micro-distribution 0.85s ease-out both;
-          animation-delay: calc(var(--step, 0) * 24ms);
+          animation-delay: calc(120ms + var(--step, 0) * 24ms);
         }
-        .project-micro:focus-visible .micro-tail-marker,
-        .project-micro:focus-visible .micro-tail-label,
-        .project-micro:focus-visible .micro-hold {
-          animation: micro-emphasis 0.65s 0.65s ease-out both;
+        .project-micro.is-animated .micro-tail-marker,
+        .project-micro.is-animated .micro-tail-label {
+          animation: micro-emphasis 0.65s 0.8s ease-out both;
         }
-        .project-micro:focus-visible .micro-pending {
-          animation: micro-emphasis 0.45s 0.25s ease-out both;
+        .project-micro.is-animated .micro-pass {
+          animation: micro-emphasis 0.45s 0.2s ease-out both;
         }
-      }
-      @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-        .project-micro:hover .micro-bars rect {
-          animation: micro-distribution 0.85s ease-out both;
-          animation-delay: calc(var(--step, 0) * 24ms);
+        .project-micro.is-animated .micro-pending {
+          animation: micro-emphasis 0.45s 0.5s ease-out both;
         }
-        .project-micro:hover .micro-tail-marker,
-        .project-micro:hover .micro-tail-label,
-        .project-micro:hover .micro-hold {
-          animation: micro-emphasis 0.65s 0.65s ease-out both;
-        }
-        .project-micro:hover .micro-pending {
-          animation: micro-emphasis 0.45s 0.25s ease-out both;
+        .project-micro.is-animated .micro-hold {
+          animation: micro-emphasis 0.65s 0.85s ease-out both;
         }
       }
       @media (max-width: 380px) {
@@ -754,5 +745,24 @@
       <p class="footer-status"><span class="status-dot"></span> SYSTEM ONLINE · <span id="year"></span></p>
     </footer>
     <script src="script.js"></script>
+    <script>
+      // Play each supporting preview once as it becomes substantially visible.
+      // Keep the final state readable without JavaScript or with reduced motion.
+      (() => {
+        if (!("IntersectionObserver" in window) ||
+            !window.matchMedia ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const previews = document.querySelectorAll(".project-micro");
+        if (!previews.length) return;
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.6) continue;
+            entry.target.classList.add("is-animated");
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.6 });
+        previews.forEach((preview) => observer.observe(preview));
+      })();
+    </script>
   </body>
 </html>
