@@ -339,7 +339,159 @@
         .project-micro { padding-inline: 0.5rem; font-size: 0.62rem; }
         .project-micro-head { font-size: 0.58rem; }
       }
+
+      /* Decision console: a quiet, optional invitation to inspect the work. */
+      .decision-console { min-width: 0; }
+      .decision-console .console-bar {
+        padding-inline: 1rem;
+        gap: 5px;
+      }
+      .decision-console .console-bar span { flex: 0 0 7px; }
+      .decision-console .console-bar b {
+        font-size: 0.58rem;
+        letter-spacing: 0.045em;
+        text-align: right;
+      }
+      .decision-body {
+        padding: 1.1rem 1.05rem 1.2rem;
+        min-width: 0;
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .decision-intro {
+        color: var(--muted);
+        font-size: 0.7rem;
+        line-height: 1.55;
+        margin-bottom: 0.85rem;
+      }
+      .decision-tabs, .decision-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+      .decision-tabs[hidden], .decision-panel[hidden],
+      .decision-options[hidden], .decision-finding[hidden] { display: none; }
+      .decision-tabs { margin-bottom: 0.85rem; }
+      .decision-tabs button, .decision-options button {
+        min-width: 0;
+        min-height: 44px;
+        padding: 0.55rem 0.45rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        font: 500 0.68rem/1.4 "IBM Plex Mono", monospace;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+      .decision-tabs button {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        text-align: left;
+      }
+      .decision-tabs button span { color: var(--green); font-size: 0.62rem; }
+      .decision-tabs button[aria-selected="true"],
+      .decision-options button[aria-pressed="true"] {
+        border-color: var(--green);
+        background: var(--panel2);
+        color: var(--white);
+      }
+      .decision-tabs button:hover, .decision-options button:hover {
+        color: var(--white);
+        border-color: var(--green);
+      }
+      .decision-console button:focus-visible, .decision-console a:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .decision-panel {
+        min-width: 0;
+        padding: 0.9rem 0.75rem 0.65rem;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      .decision-source {
+        color: var(--green);
+        font-size: 0.61rem;
+        line-height: 1.5;
+        letter-spacing: 0.025em;
+        margin-bottom: 0.7rem;
+      }
+      .decision-facts {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 0.75rem;
+        display: grid;
+        gap: 0.35rem;
+        color: var(--white);
+        font-size: 0.72rem;
+        line-height: 1.5;
+      }
+      .decision-facts li {
+        display: grid;
+        grid-template-columns: 0.7rem minmax(0, 1fr);
+        gap: 0.3rem;
+      }
+      .decision-facts li::before { content: "›"; color: var(--green); }
+      .decision-question {
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--line);
+        margin: 0 0 0.65rem;
+        font: 600 0.76rem/1.45 "IBM Plex Sans", sans-serif;
+        color: var(--white);
+        letter-spacing: normal;
+      }
+      .decision-options button { color: var(--white); }
+      .decision-finding {
+        margin-top: 0.65rem;
+        border-left: 2px solid var(--amber);
+        padding: 0.1rem 0 0.1rem 0.55rem;
+        color: var(--white);
+        font: 400 0.75rem/1.5 "IBM Plex Sans", sans-serif;
+      }
+      .decision-finding:not(:empty)::before {
+        content: "REVIEW FINDING";
+        display: block;
+        color: var(--amber);
+        font: 500 0.59rem/1.4 "IBM Plex Mono", monospace;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.3rem;
+      }
+      .decision-project {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        color: var(--green);
+        text-decoration: none;
+        font-size: 0.68rem;
+        min-height: 44px;
+        margin-top: 0.35rem;
+        overflow-wrap: anywhere;
+      }
+      .decision-project:hover { text-decoration: underline; }
+      .decision-footer {
+        color: var(--amber);
+        border-top: 1px solid var(--line);
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+        line-height: 1.5;
+      }
+      .decision-noscript {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-size: 0.7rem;
+      }
+      .decision-noscript a { color: var(--green); }
+      @media (max-width: 380px) {
+        .decision-body { padding-inline: 0.65rem; }
+        .decision-panel { padding-inline: 0.55rem; }
+        .decision-tabs button, .decision-options button { font-size: 0.64rem; }
+      }
     </style>
+    <noscript><style>.decision-console.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -377,15 +529,80 @@
           </div>
           <p class="hero-dateline" aria-label="Portfolio scope"><span>Operational layer</span><i></i><span>Control evidence</span><i></i><span>Accountable decision</span></p>
         </div>
-        <aside class="hero-console reveal" aria-label="Portfolio operating view">
-          <div class="console-bar"><span></span><span></span><span></span><b>OPERATING VIEW / CURRENT DEPTH</b></div>
-          <div class="console-body">
-            <p><span>01</span> Evidence engineering</p>
-            <p><span>02</span> Legacy-system assurance</p>
-            <p><span>03</span> Quantitative risk</p>
-            <p><span>04</span> AI assurance &amp; governance</p>
-            <div class="console-rule"></div>
-            <small>CONTROL EVIDENCE, FROM THE GREEN SCREEN OUT.</small>
+        <aside class="hero-console decision-console reveal" aria-label="Portfolio decision console">
+          <div class="console-bar"><span></span><span></span><span></span><b>OPERATING VIEW / DECISION CONSOLE</b></div>
+          <div class="decision-body">
+            <div class="decision-intro">Four cases. Examine the evidence. Make the call.</div>
+            <div class="decision-tabs" role="tablist" aria-label="Assurance cases" hidden>
+              <button type="button" role="tab" id="decision-tab-change" aria-selected="true" aria-controls="decision-panel-change" tabindex="0"><span>01</span> Change assurance</button>
+              <button type="button" role="tab" id="decision-tab-legacy" aria-selected="false" aria-controls="decision-panel-legacy" tabindex="-1"><span>02</span> Legacy assurance</button>
+              <button type="button" role="tab" id="decision-tab-risk" aria-selected="false" aria-controls="decision-panel-risk" tabindex="-1"><span>03</span> Quantitative risk</button>
+              <button type="button" role="tab" id="decision-tab-ai" aria-selected="false" aria-controls="decision-panel-ai" tabindex="-1"><span>04</span> AI assurance</button>
+            </div>
+            <section class="decision-panel" id="decision-panel-change" role="tabpanel" aria-labelledby="decision-tab-change">
+              <div class="decision-source">ORDERPRO / CHG-0042 · preserved results</div>
+              <ul class="decision-facts">
+                <li>16 scoped tests passed; 0 failed.</li>
+                <li>3 IBM i target-only tests skipped.</li>
+              </ul>
+              <h2 class="decision-question">What should the change reviewer authorize?</h2>
+              <div class="decision-options" role="group" aria-label="Choose a review decision" hidden>
+                <button type="button" data-feedback="The local execution receipts support functional acceptance, not target readiness. Keep the release on hold until the IBM i validation boundary is resolved." aria-pressed="false">Release now</button>
+                <button type="button" data-feedback="Advance to target validation, not production release. Preserve the passing receipts and explicitly track the outstanding IBM i validation." aria-pressed="false">Target validation</button>
+              </div>
+              <div class="decision-finding" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+              <a class="decision-project" href="https://jtflack-grc.github.io/changeproof/" target="_blank" rel="noreferrer">Inspect ChangeProof <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="decision-panel" id="decision-panel-legacy" role="tabpanel" aria-labelledby="decision-tab-legacy" hidden>
+              <div class="decision-source">Illustrative / advisory reconciliation</div>
+              <ul class="decision-facts">
+                <li>IBM identifies an affected OS release.</li>
+                <li>Correcting PTF known; local fix state unknown.</li>
+              </ul>
+              <h2 class="decision-question">What can the reviewer substantiate next?</h2>
+              <div class="decision-options" role="group" aria-label="Choose a review decision" hidden>
+                <button type="button" data-feedback="Compare the correcting PTF or superseding fix against local evidence. Until then, distinguish advisory applicability from observed remediation state." aria-pressed="false">Reconcile PTF state</button>
+                <button type="button" data-feedback="The advisory supports investigation, but not a claim that the fix is missing. Record local state as unknown and collect evidence; triage urgency separately." aria-pressed="false">Declare fix absent</button>
+              </div>
+              <div class="decision-finding" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+              <a class="decision-project" href="https://jtflack-grc.github.io/power-and-ibm-i-security-sort/" target="_blank" rel="noreferrer">Inspect IBM i Vulnerability Curator <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="decision-panel" id="decision-panel-risk" role="tabpanel" aria-labelledby="decision-tab-risk" hidden>
+              <div class="decision-source">Illustrative / annual loss economics</div>
+              <ul class="decision-facts">
+                <li>Estimated annual loss: $50k before treatment.</li>
+                <li>Proposed annual control cost: $40k; residual loss unmodeled.</li>
+              </ul>
+              <h2 class="decision-question">What supports the funding decision?</h2>
+              <div class="decision-options" role="group" aria-label="Choose a review decision" hidden>
+                <button type="button" data-feedback="A $10k gap between baseline loss and control cost is not expected net benefit. The proposed control may leave substantial residual exposure." aria-pressed="false">Approve on cost gap</button>
+                <button type="button" data-feedback="Compare baseline and residual loss distributions against treatment cost. Include uncertainty, tail exposure, and any mandatory constraints before recommending funding." aria-pressed="false">Model residual loss</button>
+              </div>
+              <div class="decision-finding" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+              <a class="decision-project" href="https://jtflack-grc.github.io/impact/" target="_blank" rel="noreferrer">Inspect IMPACT! <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="decision-panel" id="decision-panel-ai" role="tabpanel" aria-labelledby="decision-tab-ai" hidden>
+              <div class="decision-source">Illustrative / evidence classification</div>
+              <ul class="decision-facts">
+                <li>An MFA policy specifies required enforcement.</li>
+                <li>No evidence of configuration or actual operation.</li>
+              </ul>
+              <h2 class="decision-question">What assurance claim is supported?</h2>
+              <div class="decision-options" role="group" aria-label="Choose a review decision" hidden>
+                <button type="button" data-feedback="The policy supports a claim about documented intent. It does not establish that the design is adequate, implemented, or operating as required." aria-pressed="false">Design intent only</button>
+                <button type="button" data-feedback="Relevant text is not proof of operation. Request configuration and operating evidence appropriate to the control, scope, and assessment period." aria-pressed="false">Operating effectiveness</button>
+              </div>
+              <div class="decision-finding" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+              <a class="decision-project" href="https://jtflack-grc.github.io/controlsift/" target="_blank" rel="noreferrer">Inspect ControlSift <span aria-hidden="true">↗</span></a>
+            </section>
+            <noscript>
+              <div class="decision-noscript">
+                <a href="https://jtflack-grc.github.io/power-and-ibm-i-security-sort/">Legacy assurance ↗</a>
+                <a href="https://jtflack-grc.github.io/impact/">Quantitative risk ↗</a>
+                <a href="https://jtflack-grc.github.io/controlsift/">AI assurance ↗</a>
+              </div>
+            </noscript>
+            <div class="decision-footer">EVIDENCE IS NOT THE SAME AS ASSURANCE.</div>
           </div>
         </aside>
       </section>
@@ -811,6 +1028,59 @@
         else if (motion.addListener) motion.addListener(sync);
         previews.forEach((preview) => observer.observe(preview));
         sync();
+      })();
+    </script>
+
+    <script>
+      // Optional review cases: keyboard-operable tabs and decision-specific findings.
+      (() => {
+        const root = document.querySelector(".decision-console");
+        if (!root) return;
+        const tablist = root.querySelector(".decision-tabs");
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+        if (!tabs.length || panels.some((panel) => !panel)) return;
+
+        const activate = (index, moveFocus = false) => {
+          tabs.forEach((tab, i) => {
+            tab.setAttribute("aria-selected", String(i === index));
+            tab.tabIndex = i === index ? 0 : -1;
+            panels[i].hidden = i !== index;
+          });
+          if (moveFocus) tabs[index].focus();
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => activate(index));
+          tab.addEventListener("keydown", (event) => {
+            let next;
+            switch (event.key) {
+              case "ArrowRight": next = (index + 1) % tabs.length; break;
+              case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+              case "Home": next = 0; break;
+              case "End": next = tabs.length - 1; break;
+              default: return;
+            }
+            event.preventDefault();
+            activate(next, true);
+          });
+        });
+
+        panels.forEach((panel) => {
+          const options = panel.querySelector(".decision-options");
+          const finding = panel.querySelector(".decision-finding");
+          const choices = [...options.querySelectorAll("button")];
+          choices.forEach((choice) => {
+            choice.addEventListener("click", () => {
+              choices.forEach((button) => button.setAttribute("aria-pressed", String(button === choice)));
+              finding.hidden = false;
+              finding.textContent = choice.dataset.feedback;
+            });
+          });
+          options.hidden = false;
+        });
+        activate(0);
+        tablist.hidden = false;
       })();
     </script>
   </body>
