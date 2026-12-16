@@ -214,6 +214,120 @@
         .background-grid div { border-right: 0; border-bottom: 1px solid var(--line); }
         .background-grid div:last-child { border-bottom: 0; }
       }
+
+      /* Compact, deliberately engaged project previews. LCL remains the flagship. */
+      .project-micro {
+        --micro-bg: #09130e;
+        --micro-ink: #c6d9cc;
+        --micro-muted: #9ab0a1;
+        --micro-green: #78c99b;
+        --micro-amber: #e0bb79;
+        display: block;
+        min-width: 0;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 0 1rem;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--line);
+        background: var(--micro-bg);
+        color: var(--micro-ink);
+        text-decoration: none;
+        font: 500 0.66rem/1.4 "IBM Plex Mono", monospace;
+      }
+      .project-micro:hover,
+      .project-micro:focus-visible { border-color: var(--micro-green); }
+      .project-micro-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem;
+        color: var(--micro-muted);
+        font-size: 0.62rem;
+        letter-spacing: 0.025em;
+      }
+      .project-micro-head span:last-child { text-align: right; }
+      .project-micro-chart {
+        display: block;
+        width: 100%;
+        height: 62px;
+        margin: 0.15rem 0 0;
+      }
+      .micro-axis { stroke: var(--micro-muted); opacity: 0.55; }
+      .micro-bars rect {
+        fill: var(--micro-green);
+        transform-box: fill-box;
+        transform-origin: center bottom;
+      }
+      .micro-bars .micro-tail { fill: var(--micro-amber); }
+      .micro-tail-marker { stroke: var(--micro-amber); }
+      .micro-chart-label { fill: var(--micro-muted); font: 9px "IBM Plex Mono", monospace; }
+      .micro-tail-label { fill: var(--micro-amber); font: 9px "IBM Plex Mono", monospace; }
+      .project-micro-results {
+        display: grid;
+        gap: 0.17rem;
+        margin-top: 0.35rem;
+      }
+      .project-micro-result {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.35rem;
+      }
+      .micro-pass { color: var(--micro-green); }
+      .micro-pending, .micro-hold { color: var(--micro-amber); }
+      .micro-hold {
+        border-top: 1px solid var(--line);
+        margin-top: 0.12rem;
+        padding-top: 0.2rem;
+        letter-spacing: 0.04em;
+      }
+      :root[data-theme="light"] .project-micro {
+        --micro-bg: #e8f0ea;
+        --micro-ink: #243e30;
+        --micro-muted: #496657;
+        --micro-green: #176b41;
+        --micro-amber: #825514;
+      }
+      @keyframes micro-distribution {
+        from { transform: scaleY(0.28); opacity: 0.55; }
+        to { transform: scaleY(1); opacity: 1; }
+      }
+      @keyframes micro-emphasis {
+        from { opacity: 0.45; }
+        to { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .project-micro:focus-visible .micro-bars rect {
+          animation: micro-distribution 0.85s ease-out both;
+          animation-delay: calc(var(--step, 0) * 24ms);
+        }
+        .project-micro:focus-visible .micro-tail-marker,
+        .project-micro:focus-visible .micro-tail-label,
+        .project-micro:focus-visible .micro-hold {
+          animation: micro-emphasis 0.65s 0.65s ease-out both;
+        }
+        .project-micro:focus-visible .micro-pending {
+          animation: micro-emphasis 0.45s 0.25s ease-out both;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+        .project-micro:hover .micro-bars rect {
+          animation: micro-distribution 0.85s ease-out both;
+          animation-delay: calc(var(--step, 0) * 24ms);
+        }
+        .project-micro:hover .micro-tail-marker,
+        .project-micro:hover .micro-tail-label,
+        .project-micro:hover .micro-hold {
+          animation: micro-emphasis 0.65s 0.65s ease-out both;
+        }
+        .project-micro:hover .micro-pending {
+          animation: micro-emphasis 0.45s 0.25s ease-out both;
+        }
+      }
+      @media (max-width: 380px) {
+        .project-micro { padding-inline: 0.5rem; font-size: 0.62rem; }
+        .project-micro-head { font-size: 0.58rem; }
+      }
     </style>
   </head>
   <body>
@@ -337,6 +451,39 @@
             <div class="card-top"><span>02</span><span>LIVE DECISION TOOL</span></div>
             <h3>IMPACT!</h3>
             <p class="project-tagline">Cyber risk translated into decisions.</p>
+            <a class="project-micro" href="https://jtflack-grc.github.io/impact/" target="_blank" rel="noreferrer" aria-label="Launch IMPACT! — illustrative loss distribution and tail risk">
+              <div class="project-micro-head" aria-hidden="true"><span>LOSS EXPOSURE / ILLUSTRATIVE</span><span>TAIL LENS ↗</span></div>
+              <svg class="project-micro-chart" viewBox="0 0 300 66" role="presentation" aria-hidden="true">
+                <path class="micro-axis" d="M4 50 H296" fill="none" />
+                <g class="micro-bars">
+                <rect x="8" y="44" width="9" height="5" style="--step:0" />
+                <rect x="21" y="38" width="9" height="11" style="--step:1" />
+                <rect x="34" y="27" width="9" height="22" style="--step:2" />
+                <rect x="47" y="15" width="9" height="34" style="--step:3" />
+                <rect x="60" y="6" width="9" height="43" style="--step:4" />
+                <rect x="73" y="3" width="9" height="46" style="--step:5" />
+                <rect x="86" y="6" width="9" height="43" style="--step:6" />
+                <rect x="99" y="11" width="9" height="38" style="--step:7" />
+                <rect x="112" y="17" width="9" height="32" style="--step:8" />
+                <rect x="125" y="22" width="9" height="27" style="--step:9" />
+                <rect x="138" y="26" width="9" height="23" style="--step:10" />
+                <rect x="151" y="30" width="9" height="19" style="--step:11" />
+                <rect x="164" y="33" width="9" height="16" style="--step:12" />
+                <rect x="177" y="35" width="9" height="14" style="--step:13" />
+                <rect x="190" y="38" width="9" height="11" style="--step:14" />
+                <rect x="203" y="40" width="9" height="9" style="--step:15" />
+                <rect x="216" y="42" width="9" height="7" style="--step:16" class="micro-tail" />
+                <rect x="229" y="43" width="9" height="6" style="--step:17" class="micro-tail" />
+                <rect x="242" y="44" width="9" height="5" style="--step:18" class="micro-tail" />
+                <rect x="255" y="45" width="9" height="4" style="--step:19" class="micro-tail" />
+                <rect x="268" y="46" width="9" height="3" style="--step:20" class="micro-tail" />
+                <rect x="281" y="47" width="9" height="2" style="--step:21" class="micro-tail" />
+                </g>
+                <path class="micro-tail-marker" d="M212 3 V50" fill="none" stroke-dasharray="3 3" />
+                <text class="micro-chart-label" x="4" y="63">LOWER LOSS</text>
+                <text class="micro-tail-label" x="296" y="63" text-anchor="end">HIGHER LOSS →</text>
+              </svg>
+            </a>
             <p>An interactive FAIR-informed decision environment connecting modeled loss exposure, control posture, financial consequence, causal explanation, tail-risk exploration, and executive risk communication across analyst, guided, and board views.</p>
             <div class="project-proof">
               <p><strong>Problem</strong> Quantified cyber risk still fails if analysts, executives, and boards cannot see how technical assumptions become business consequences and decisions.</p>
@@ -351,6 +498,14 @@
             <div class="card-top"><span>03</span><span>CHANGE ASSURANCE RUNTIME</span></div>
             <h3>ChangeProof</h3>
             <p class="project-tagline">AI can write the change. Prove it deserves to ship.</p>
+            <a class="project-micro" href="https://jtflack-grc.github.io/changeproof/" target="_blank" rel="noreferrer" aria-label="Explore ChangeProof — preserved ORDERPRO post-change evidence: 16 tests pass, 3 IBM i target-only skips, release held">
+              <div class="project-micro-head" aria-hidden="true"><span>ORDERPRO / CHG-0042</span><span>REVIEW ↗</span></div>
+              <div class="project-micro-results" aria-hidden="true">
+                <div class="project-micro-result"><span>Scoped tests</span><span class="micro-pass">16 PASS / 0 FAIL</span></div>
+                <div class="project-micro-result"><span>IBM i target-only skips</span><span class="micro-pending">3 SKIPPED</span></div>
+                <div class="project-micro-result micro-hold"><span>Release decision</span><strong>HOLD</strong></div>
+              </div>
+            </a>
             <p>A profile-driven software change-assurance runtime that combines source discovery, scoped execution receipts, cross-artifact inference, evidence classification, review compression, and explicit validation boundaries across modern and legacy workloads. Built for the IBM TechXchange 2026 Pre-conference Dev Day Hackathon with IBM Bob 2.0.</p>
             <div class="project-proof">
               <p><strong>Problem</strong> A requested change can pass its functional test and still be unsafe to release because related source, configuration, schedules, or target-only validation remain outside the ticket.</p>
