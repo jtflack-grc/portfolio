@@ -215,7 +215,7 @@
         .background-grid div:last-child { border-bottom: 0; }
       }
 
-      /* Compact, one-shot viewport previews. LCL remains the flagship. */
+      /* Compact, quiet-loop viewport previews. LCL remains the flagship. */
       .project-micro {
         --micro-bg: #09130e;
         --micro-ink: #c6d9cc;
@@ -288,31 +288,51 @@
         --micro-green: #176b41;
         --micro-amber: #825514;
       }
+      /* A long, fully legible resting state between quiet cycles. */
+      .micro-motion-controls {
+        display: flex;
+        justify-content: flex-end;
+        margin: -1.5rem 0 0.4rem;
+      }
+      .micro-motion-controls[hidden] { display: none; }
+      .micro-motion-toggle {
+        min-height: 32px;
+        padding: 0.2rem 0.45rem;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font: 500 0.62rem/1.4 "IBM Plex Mono", monospace;
+        cursor: pointer;
+      }
+      .micro-motion-toggle:hover {
+        border-color: var(--line);
+        color: var(--green);
+      }
       @keyframes micro-distribution {
-        from { transform: scaleY(0.28); opacity: 0.55; }
-        to { transform: scaleY(1); opacity: 1; }
+        0%, 12%, 30%, 100% { transform: scaleY(1); opacity: 1; }
+        17% { transform: scaleY(0.52); opacity: 0.8; }
       }
       @keyframes micro-emphasis {
-        from { opacity: 0.45; }
-        to { opacity: 1; }
+        0%, 12%, 30%, 100% { opacity: 1; }
+        18% { opacity: 0.68; }
       }
       @media (prefers-reduced-motion: no-preference) {
         .project-micro.is-animated .micro-bars rect {
-          animation: micro-distribution 0.85s ease-out both;
-          animation-delay: calc(120ms + var(--step, 0) * 24ms);
+          animation: micro-distribution 16s ease-in-out infinite;
+          animation-delay: calc(var(--step, 0) * 34ms);
         }
         .project-micro.is-animated .micro-tail-marker,
         .project-micro.is-animated .micro-tail-label {
-          animation: micro-emphasis 0.65s 0.8s ease-out both;
+          animation: micro-emphasis 16s 0.8s ease-in-out infinite;
         }
         .project-micro.is-animated .micro-pass {
-          animation: micro-emphasis 0.45s 0.2s ease-out both;
+          animation: micro-emphasis 19s ease-in-out infinite;
         }
         .project-micro.is-animated .micro-pending {
-          animation: micro-emphasis 0.45s 0.5s ease-out both;
+          animation: micro-emphasis 19s 0.65s ease-in-out infinite;
         }
         .project-micro.is-animated .micro-hold {
-          animation: micro-emphasis 0.65s 0.85s ease-out both;
+          animation: micro-emphasis 19s 1.3s ease-in-out infinite;
         }
       }
       @media (max-width: 380px) {
@@ -436,6 +456,10 @@
             <a class="text-link" href="https://github.com/jtflack-grc/legacy-control-lab" target="_blank" rel="noreferrer">Open the lab on GitHub <span>↗</span></a>
           </div>
         </article>
+
+        <div class="micro-motion-controls" hidden>
+          <button type="button" class="micro-motion-toggle">Pause card motion</button>
+        </div>
 
         <div class="project-grid">
           <article class="project-card amber-card reveal" id="impact-project">
@@ -746,22 +770,47 @@
     </footer>
     <script src="script.js"></script>
     <script>
-      // Play each supporting preview once as it becomes substantially visible.
-      // Keep the final state readable without JavaScript or with reduced motion.
+      // Gentle, independent preview cycles; restore the static view offscreen.
       (() => {
-        if (!("IntersectionObserver" in window) ||
-            !window.matchMedia ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const previews = document.querySelectorAll(".project-micro");
-        if (!previews.length) return;
+        if (!("IntersectionObserver" in window) || !window.matchMedia) return;
+        const previews = [...document.querySelectorAll(".project-micro")];
+        const controls = document.querySelector(".micro-motion-controls");
+        const toggle = controls?.querySelector("button");
+        if (!previews.length || !controls || !toggle) return;
+
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const visible = new Set();
+        let paused = false;
+
+        const sync = () => {
+          const enabled = !paused && !motion.matches && !document.hidden;
+          controls.hidden = motion.matches;
+          toggle.textContent = paused ? "Resume card motion" : "Pause card motion";
+          previews.forEach((preview) => {
+            preview.classList.toggle("is-animated", enabled && visible.has(preview));
+          });
+        };
+
         const observer = new IntersectionObserver((entries) => {
           for (const entry of entries) {
-            if (!entry.isIntersecting || entry.intersectionRatio < 0.6) continue;
-            entry.target.classList.add("is-animated");
-            observer.unobserve(entry.target);
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+              visible.add(entry.target);
+            } else {
+              visible.delete(entry.target);
+            }
           }
-        }, { threshold: 0.6 });
+          sync();
+        }, { threshold: [0, 0.35] });
+
+        toggle.addEventListener("click", () => {
+          paused = !paused;
+          sync();
+        });
+        document.addEventListener("visibilitychange", sync);
+        if (motion.addEventListener) motion.addEventListener("change", sync);
+        else if (motion.addListener) motion.addListener(sync);
         previews.forEach((preview) => observer.observe(preview));
+        sync();
       })();
     </script>
   </body>
