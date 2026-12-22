@@ -2019,6 +2019,8 @@ footer .brand-logo {
 .mobile-menu[open] > .mobile-menu-trigger { color: var(--green); border-color: var(--green); }
 .mobile-menu-trigger:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .mobile-menu-links { display: none; }
+/* Author CSS must not expose disclosure content while the menu is closed. */
+.site-header .mobile-menu:not([open]) .mobile-menu-links { display: none; }
 @media (max-width: 900px) {
   .site-header > nav { display: none; }
   .mobile-menu { display: block; }
