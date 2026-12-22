@@ -387,3 +387,19 @@
     min-height: 72px;
   }
 }
+
+/* Keep primary reading link and independent recognition link distinct. */
+.writing-recognition-links {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.95rem;
+  flex: 0 0 auto;
+}
+.writing-recognition-links .text-link {
+  margin: 0;
+  max-width: 230px;
+}
+@media (max-width: 760px) {
+  .writing-recognition-links .text-link { max-width: none; }
+}

@@ -2,7 +2,7 @@ const writingStyles = document.querySelector(
   'link[rel="stylesheet"][href^="writing.css"]',
 );
 if (writingStyles) {
-  writingStyles.setAttribute("href", "writing.css?v=20260831-1");
+  writingStyles.setAttribute("href", "writing.css?v=20261222-evidence1");
 }
 
 const year = document.getElementById("year");
@@ -26,6 +26,25 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => observer.observe(element));
 } else {
   revealElements.forEach((element) => element.classList.add("visible"));
+}
+
+const mobileMenu = document.querySelector(".mobile-menu");
+if (mobileMenu) {
+  mobileMenu.querySelectorAll(".mobile-menu-links a").forEach((link) => {
+    link.addEventListener("click", () => { mobileMenu.open = false; });
+  });
+  mobileMenu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector("summary")?.focus();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && mobileMenu.open) mobileMenu.open = false;
+  });
 }
 
 const themeToggle = document.querySelector(".theme-toggle");

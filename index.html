@@ -33,8 +33,8 @@
         }
       } catch (_) {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261222-brand" />
-    <link rel="stylesheet" href="writing.css?v=20261221-1" />
+    <link rel="stylesheet" href="styles.css?v=20261222-nav1" />
+    <link rel="stylesheet" href="writing.css?v=20261222-evidence1" />
     <style>
       .operating-background {
         max-width: var(--max);
@@ -513,6 +513,19 @@
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           <span class="theme-label">Light</span>
         </button>
+        <details class="mobile-menu">
+          <summary class="mobile-menu-trigger">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Menu</span>
+          </summary>
+          <nav class="mobile-menu-links" aria-label="Mobile section navigation">
+            <a href="#work">Work</a>
+            <a href="#method">Method</a>
+            <a href="#writing">Writing</a>
+            <a href="#about">About</a>
+            <a href="#connect">Connect</a>
+          </nav>
+        </details>
         <a class="header-cta" href="https://github.com/jtflack-grc" target="_blank" rel="noreferrer"><span>GitHub</span><span class="external-arrow">↗</span></a>
       </div>
     </header>
@@ -749,6 +762,7 @@
             <div class="repo-list">
               <a href="https://jtflack-grc.github.io/changeproof/" target="_blank" rel="noreferrer"><span>Explore ChangeProof</span><b>↗</b></a>
               <a href="https://github.com/jtflack-grc/changeproof" target="_blank" rel="noreferrer"><span>Inspect the source</span><b>↗</b></a>
+              <a href="https://github.com/jtflack-grc/changeproof/blob/main/evidence-pack/post-change/evidence-pack.md" target="_blank" rel="noreferrer"><span>Read the preserved post-change evidence</span><b>↗</b></a>
             </div>
           </article>
 
@@ -767,6 +781,7 @@
             <div class="repo-list">
               <a href="https://jtflack-grc.github.io/controlsift/" target="_blank" rel="noreferrer"><span>Explore ControlSift</span><b>↗</b></a>
               <a href="https://github.com/jtflack-grc/controlsift" target="_blank" rel="noreferrer"><span>Inspect the source</span><b>↗</b></a>
+              <a href="https://github.com/jtflack-grc/controlsift#published-results" target="_blank" rel="noreferrer"><span>See the published model results, including the negative finding</span><b>↗</b></a>
             </div>
           </article>
 
@@ -810,7 +825,11 @@
             </div>
             <p class="provenance">Built through the GRC Engineering Club six-week challenge · 2nd place.</p>
             <ul class="tags"><li>Continuous controls</li><li>Policy-as-code</li><li>Audit evidence</li><li>OSCAL</li><li>CI/CD</li></ul>
-            <a class="text-link" href="https://github.com/jtflack-grc/grc-engineering-pipeline" target="_blank" rel="noreferrer">Inspect the pipeline <span>↗</span></a>
+            <div class="repo-list">
+              <a href="https://github.com/jtflack-grc/grc-engineering-pipeline" target="_blank" rel="noreferrer"><span>Inspect the pipeline</span><b>↗</b></a>
+              <a href="https://github.com/jtflack-grc/grc-engineering-pipeline/blob/main/evidence/pull-request-gate/signed-failure-preservation.json" target="_blank" rel="noreferrer"><span>Inspect the preserved control failure</span><b>↗</b></a>
+              <a href="https://github.com/jtflack-grc/grc-engineering-pipeline/blob/main/PORTFOLIO-CASE-STUDY.md" target="_blank" rel="noreferrer"><span>Follow the evidence verification case study</span><b>↗</b></a>
+            </div>
           </article>
 
 
@@ -901,7 +920,10 @@
             <h3><em>FAIRly Decomposed</em> · Best of 2026 selection</h3>
             <p>Tony Martin-Vegue included this multi-part guide to FAIR analysis in his <em>Best of 2026 on Quantifying Cyber Risk</em> reading list—43 selections from 199 saved works—and recommended it as an introduction for practitioners new to FAIR.</p>
           </div>
-          <a class="text-link" href="https://newsletter.heatmapstohistograms.com/p/best-of-2026-on-quantifying-cyber" target="_blank" rel="noreferrer">Read Tony's recommendation <span>↗</span></a>
+          <div class="writing-recognition-links">
+            <a class="text-link" href="https://www.linkedin.com/search/results/content/?keywords=FAIRly%20Decomposed%20John%20Flack" target="_blank" rel="noreferrer">Find <em>FAIRly Decomposed</em> on LinkedIn <span>↗</span></a>
+            <a class="text-link" href="https://newsletter.heatmapstohistograms.com/p/best-of-2026-on-quantifying-cyber" target="_blank" rel="noreferrer">Read Tony's recommendation <span>↗</span></a>
+          </div>
         </aside>
 
         <div class="writing-archive reveal">
@@ -1002,7 +1024,7 @@
       <p>John Flack · Technology risk, controls, and governance engineering from the operational layer up.</p>
       <p class="footer-status"><span class="status-dot"></span> SYSTEM ONLINE · <span id="year"></span></p>
     </footer>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261222-nav1"></script>
     <script>
       // Gentle, independent preview cycles; restore the static view offscreen.
       (() => {
