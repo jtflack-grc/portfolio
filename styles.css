@@ -1949,3 +1949,48 @@ nav a,
     border-right: 0;
   }
 }
+
+/* Canonical i on GRC artwork: preserve the uploaded logo instead of type-built approximations. */
+.brand-logo,
+.brand-art-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3px rgba(127, 255, 178, 0.15));
+}
+
+.site-header .brand-logo {
+  width: clamp(118px, 10.5vw, 151px);
+}
+
+footer .brand-logo {
+  width: 148px;
+}
+
+.brand-art-lockup {
+  width: 100%;
+  max-width: 340px;
+}
+
+.brand-art-logo {
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Keep the neon identity readable on the paper/ink light-theme header. */
+:root[data-theme="light"] .site-header .brand-logo,
+:root[data-theme="light"] footer .brand-logo {
+  border-radius: 2px;
+  background: #050c09;
+  box-shadow: 0 0 0 3px #050c09;
+}
+
+@media (max-width: 560px) {
+  .site-header .brand-logo {
+    width: 124px;
+  }
+  .brand-art-lockup,
+  .brand-art-logo {
+    max-width: 275px;
+  }
+}
