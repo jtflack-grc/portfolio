@@ -490,6 +490,66 @@
         .decision-panel { padding-inline: 0.55rem; }
         .decision-tabs button, .decision-options button { font-size: 0.64rem; }
       }
+
+
+      /* Creative Lab: a small break from the curated engineering work. */
+      .project-card.vanguard-feature {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+        gap: clamp(1.5rem, 4vw, 4rem);
+        align-items: center;
+        min-height: 0;
+        padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      }
+      .project-card.vanguard-feature:hover { transform: none; }
+      .vanguard-feature .eyebrow { margin-bottom: 0.55rem; }
+      .vanguard-feature h3 { margin: 0.25rem 0 0.35rem; }
+      .vanguard-feature .project-tagline { margin-bottom: 1.1rem; }
+      .vanguard-feature .vanguard-description {
+        max-width: 660px;
+        color: var(--muted);
+        margin-bottom: 0.9rem;
+      }
+      .vanguard-feature .vanguard-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.8rem;
+        border-top: 1px solid var(--line);
+        margin-top: 1.3rem;
+      }
+      .vanguard-feature .vanguard-links .text-link {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        border: 0;
+        padding: 0.85rem 0;
+        margin: 0;
+      }
+      .vanguard-art {
+        margin: 0;
+        justify-self: center;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        max-width: 250px;
+        aspect-ratio: 1;
+      }
+      .vanguard-art img { display: block; width: 100%; height: auto; }
+      :root[data-theme="light"] .vanguard-art {
+        background: #07100c;
+        border: 1px solid var(--line);
+      }
+      @media (max-width: 640px) {
+        .project-card.vanguard-feature {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .vanguard-art {
+          grid-row: 1;
+          max-width: 168px;
+        }
+      }
     </style>
     <noscript><style>.decision-console.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
@@ -848,6 +908,23 @@
               <a href="https://github.com/jtflack-grc/ai-fairness-governance-toolkit" target="_blank" rel="noreferrer"><span>AI Fairness Governance Toolkit</span><b>↗</b></a>
               <a href="https://github.com/jtflack-grc?tab=repositories" target="_blank" rel="noreferrer"><span>All repositories</span><b>↗</b></a>
             </div>
+          </article>
+
+          <article class="project-card vanguard-feature" id="vanguard-project" aria-labelledby="vanguard-title">
+            <div class="vanguard-copy">
+              <p class="eyebrow">Creative Lab</p>
+              <h3 id="vanguard-title">GRC: Vanguard</h3>
+              <p class="project-tagline">The Governance Wars</p>
+              <p class="vanguard-description">What happens when enterprise governance becomes a fantasy card game? Battle eight adversaries using engineering, risk and assurance as weapons. Try to keep the exposure under control, even if the dashboard is green.</p>
+              <p class="vanguard-description">A standalone browser game with no runtime dependencies, automated gameplay and security testing, and one entirely unauthorized Chief Feline Officer.</p>
+              <div class="vanguard-links">
+                <a class="text-link" href="https://jtflack-grc.github.io/grc-vanguard/" target="_blank" rel="noopener noreferrer">Play the game <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/jtflack-grc/grc-vanguard" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="vanguard-art">
+              <img src="vanguard-cat.webp" width="640" height="640" loading="lazy" decoding="async" alt="Phosphor-green outline of the Chief Feline Officer, an elegant seated cat." />
+            </figure>
           </article>
         </div>
       </section>
