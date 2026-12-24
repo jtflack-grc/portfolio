@@ -535,7 +535,33 @@
         max-width: 250px;
         aspect-ratio: 1;
       }
-      .vanguard-art img { display: block; width: 100%; height: auto; }
+      .vanguard-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+        grid-area: 1 / 1;
+      }
+      .vanguard-art .vanguard-cat-tail { display: none; }
+      /* Two layers of the same artwork: the body stays fixed while the curled tail moves. */
+      @supports (clip-path: polygon(0 0, 100% 0, 0 100%)) {
+        @media (prefers-reduced-motion: no-preference) {
+          .vanguard-art.is-animated .vanguard-cat-still {
+            clip-path: polygon(0 0, 100% 0, 100% 82%, 34% 82%, 34% 77%, 0 77%);
+          }
+          .vanguard-art.is-animated .vanguard-cat-tail {
+            display: block;
+            pointer-events: none;
+            clip-path: polygon(0 75.5%, 33.5% 75.5%, 33.5% 81%, 100% 81%, 100% 100%, 0 100%);
+            transform-origin: 29% 76%;
+            animation: vanguard-tail-swish 13s ease-in-out infinite;
+          }
+        }
+      }
+      @keyframes vanguard-tail-swish {
+        0%, 42%, 66%, 100% { transform: rotate(0deg); }
+        49% { transform: rotate(-6deg); }
+        57% { transform: rotate(5deg); }
+      }
       :root[data-theme="light"] .vanguard-art {
         background: #07100c;
         border: 1px solid var(--line);
@@ -923,7 +949,8 @@
               </div>
             </div>
             <figure class="vanguard-art">
-              <img src="vanguard-cat.webp" width="640" height="640" loading="lazy" decoding="async" alt="Phosphor-green outline of the Chief Feline Officer, an elegant seated cat." />
+              <img class="vanguard-cat-still" src="vanguard-cat.webp" width="640" height="640" loading="lazy" decoding="async" alt="Phosphor-green outline of the Chief Feline Officer, an elegant seated cat." />
+              <img class="vanguard-cat-tail" src="vanguard-cat.webp" width="640" height="640" loading="lazy" decoding="async" alt="" aria-hidden="true" />
             </figure>
           </article>
         </div>
@@ -1108,7 +1135,7 @@
       // Gentle, independent preview cycles; restore the static view offscreen.
       (() => {
         if (!("IntersectionObserver" in window) || !window.matchMedia) return;
-        const previews = [...document.querySelectorAll(".project-micro")];
+        const previews = [...document.querySelectorAll(".project-micro, .vanguard-art")];
         const controls = document.querySelector(".micro-motion-controls");
         const toggle = controls?.querySelector("button");
         if (!previews.length || !controls || !toggle) return;
